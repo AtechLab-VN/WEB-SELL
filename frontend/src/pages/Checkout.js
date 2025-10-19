@@ -47,7 +47,7 @@ const Checkout = () => {
           city: formData.city
         },
         items: items.map(item => ({
-          productId: item._id,
+          productId: item._id || item.id,
           quantity: item.quantity
         })),
         paymentMethod: formData.paymentMethod,

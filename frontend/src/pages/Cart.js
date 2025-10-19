@@ -40,7 +40,7 @@ const Cart = () => {
         {/* Cart Items */}
         <div>
           {items.map(item => (
-            <div key={item._id} className="cart-item">
+            <div key={item.id || item._id} className="cart-item">
               <img 
                 src={item.image} 
                 alt={item.name}
@@ -53,7 +53,7 @@ const Cart = () => {
                 <div className="quantity-controls">
                   <button 
                     className="quantity-btn"
-                    onClick={() => updateQuantity(item._id, item.quantity - 1)}
+                    onClick={() => updateQuantity(item.id || item._id, item.quantity - 1)}
                     disabled={item.quantity <= 1}
                   >
                     -
@@ -61,13 +61,13 @@ const Cart = () => {
                   <input 
                     type="number" 
                     value={item.quantity}
-                    onChange={(e) => updateQuantity(item._id, parseInt(e.target.value) || 1)}
+                    onChange={(e) => updateQuantity(item.id || item._id, parseInt(e.target.value) || 1)}
                     className="quantity-input"
                     min="1"
                   />
                   <button 
                     className="quantity-btn"
-                    onClick={() => updateQuantity(item._id, item.quantity + 1)}
+                    onClick={() => updateQuantity(item.id || item._id, item.quantity + 1)}
                   >
                     +
                   </button>
@@ -80,7 +80,7 @@ const Cart = () => {
               
               <button 
                 className="btn btn-danger"
-                onClick={() => removeFromCart(item._id)}
+                onClick={() => removeFromCart(item.id || item._id)}
                 style={{ alignSelf: 'flex-start' }}
               >
                 <i className="fas fa-trash"></i>
