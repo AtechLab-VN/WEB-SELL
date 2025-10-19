@@ -5,36 +5,48 @@ const CartContext = createContext();
 const cartReducer = (state, action) => {
   switch (action.type) {
     case 'ADD_TO_CART':
-      const existingItem = state.items.find(item => item.id === action.payload.id);
-      if (existingItem) {
+      {
+        const normalizedId = action.payload?._id || action.payload?.id;
+        const existingItem = state.items.find(
+          (item) => item.id === normalizedId || item._id === normalizedId
+        );
+        if (existingItem) {
+          return {
+            ...state,
+            items: state.items.map((item) =>
+              item.id === normalizedId || item._id === normalizedId
+                ? { ...item, quantity: item.quantity + 1 }
+                : item
+            ),
+          };
+        }
+        // Ensure a stable `id` property exists for internal operations
+        const newItem = { ...action.payload };
+        if (!newItem.id) newItem.id = normalizedId;
         return {
           ...state,
-          items: state.items.map(item =>
-            item.id === action.payload.id
-              ? { ...item, quantity: item.quantity + 1 }
-              : item
-          )
+          items: [...state.items, { ...newItem, quantity: 1 }],
         };
       }
-      return {
-        ...state,
-        items: [...state.items, { ...action.payload, quantity: 1 }]
-      };
     
     case 'REMOVE_FROM_CART':
       return {
         ...state,
-        items: state.items.filter(item => item.id !== action.payload)
+        items: state.items.filter(
+          (item) => item.id !== action.payload && item._id !== action.payload
+        ),
       };
     
     case 'UPDATE_QUANTITY':
       return {
         ...state,
-        items: state.items.map(item =>
-          item.id === action.payload.id
-            ? { ...item, quantity: action.payload.quantity }
-            : item
-        ).filter(item => item.quantity > 0)
+        items: state.items
+          .map((item) =>
+            item.id === action.payload.id || item._id === action.payload.id
+              ? { ...item, quantity: action.payload.quantity }
+              : item
+          )
+          .filter((item) => item.quantity > 0),
       };
     
     case 'CLEAR_CART':

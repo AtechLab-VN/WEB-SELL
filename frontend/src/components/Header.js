@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { contactAPI } from '../services/contactAPI';
 import { useState, useEffect } from 'react';
@@ -42,16 +42,27 @@ const Header = () => {
 
   const handleNavClick = (e, target) => {
     e.preventDefault();
-    if (target === 'about' || target === 'contact') {
-      // Smooth scroll to section
-      const element = document.getElementById(target);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+    const scrollTargets = ['about', 'contact', 'products', 'home'];
+    if (scrollTargets.includes(target)) {
+      const tryScroll = () => {
+        const elId = target === 'home' ? 'top' : target;
+        const el = document.getElementById(elId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+          return true;
+        }
+        return false;
+      };
+
+      if (!tryScroll()) {
+        // Navigate to homepage and scroll after mount
+        navigate('/', { state: { scrollTo: target } });
       }
-    } else {
-      // Navigate to other pages
-      navigate(`/${target}`);
+      return;
     }
+
+    // Fallback: navigate as route
+    navigate(`/${target}`);
   };
 
   return (
@@ -104,10 +115,20 @@ const Header = () => {
       <nav className="main-nav">
         <div className="container">
               <ul className="nav-links">
-                <li><Link to="/" className="nav-link active">Trang chủ</Link></li>
-                <li><Link to="/products" className="nav-link">Sản phẩm</Link></li>
-                <li><a href="#about" className="nav-link" onClick={(e) => handleNavClick(e, 'about')}>Giới thiệu</a></li>
-                <li><a href="#contact" className="nav-link" onClick={(e) => handleNavClick(e, 'contact')}>Liên hệ</a></li>
+                <li>
+                  <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+                    Trang chủ
+                  </NavLink>
+                </li>
+                <li>
+                  <a href="#products" className="nav-link" onClick={(e) => handleNavClick(e, 'products')}>Sản phẩm</a>
+                </li>
+                <li>
+                  <a href="#about" className="nav-link" onClick={(e) => handleNavClick(e, 'about')}>Giới thiệu</a>
+                </li>
+                <li>
+                  <a href="#contact" className="nav-link" onClick={(e) => handleNavClick(e, 'contact')}>Liên hệ</a>
+                </li>
               </ul>
         </div>
       </nav>

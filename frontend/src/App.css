@@ -180,39 +180,8 @@
   border-bottom-color: #007bff;
 }
 
-.cart-icon {
-  background: rgba(255,255,255,0.1);
-  padding: 0.85rem 1.5rem;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all 0.3s;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  border: 2px solid rgba(255,255,255,0.1);
-  text-decoration: none;
-  color: white;
-}
-
-.cart-icon:hover {
-  background: rgba(255,255,255,0.2);
-  border-color: rgba(255,255,255,0.3);
-  transform: translateY(-2px);
-}
-
-.cart-badge {
-  background: #ef4444;
-  color: white;
-  border-radius: 50%;
-  width: 22px;
-  height: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
+/* Removed duplicate cart-icon styles to avoid conflicts. The header cart button
+   uses the definition above (lines 111-150). */
 
 /* Navigation */
 nav {
@@ -1092,6 +1061,12 @@ nav {
   border-radius: 20px;
   font-size: 0.8rem;
   font-weight: 500;
+}
+
+/* Active state for category selection */
+.category-card.active {
+  border: 2px solid #f59e0b;
+  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.2);
 }
 
 /* About Section */
