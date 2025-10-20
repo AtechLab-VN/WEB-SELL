@@ -1,16 +1,24 @@
-import React, { createContext, useContext, useReducer } from 'react';
+import React, { createContext, useContext, useReducer, useEffect } from 'react';
 
 const CartContext = createContext();
+
+const getItemId = (itemOrId) => {
+  if (itemOrId && typeof itemOrId === 'object') {
+    return itemOrId._id ?? itemOrId.id;
+  }
+  return itemOrId;
+};
 
 const cartReducer = (state, action) => {
   switch (action.type) {
     case 'ADD_TO_CART':
-      const existingItem = state.items.find(item => item.id === action.payload.id);
+      const payloadId = getItemId(action.payload);
+      const existingItem = state.items.find(item => getItemId(item) === payloadId);
       if (existingItem) {
         return {
           ...state,
           items: state.items.map(item =>
-            item.id === action.payload.id
+            getItemId(item) === payloadId
               ? { ...item, quantity: item.quantity + 1 }
               : item
           )
@@ -22,16 +30,18 @@ const cartReducer = (state, action) => {
       };
     
     case 'REMOVE_FROM_CART':
+      const removeId = getItemId(action.payload);
       return {
         ...state,
-        items: state.items.filter(item => item.id !== action.payload)
+        items: state.items.filter(item => getItemId(item) !== removeId)
       };
     
     case 'UPDATE_QUANTITY':
+      const updateId = getItemId(action.payload.id);
       return {
         ...state,
         items: state.items.map(item =>
-          item.id === action.payload.id
+          getItemId(item) === updateId
             ? { ...item, quantity: action.payload.quantity }
             : item
         ).filter(item => item.quantity > 0)
@@ -49,7 +59,28 @@ const cartReducer = (state, action) => {
 };
 
 export const CartProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(cartReducer, { items: [] });
+  const readInitialState = () => {
+    try {
+      const raw = localStorage.getItem('cart');
+      if (!raw) return { items: [] };
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.items)) return { items: [] };
+      return { items: parsed.items };
+    } catch {
+      return { items: [] };
+    }
+  };
+
+  const [state, dispatch] = useReducer(cartReducer, undefined, readInitialState);
+
+  // Persist to localStorage whenever items change
+  useEffect(() => {
+    try {
+      localStorage.setItem('cart', JSON.stringify({ items: state.items }));
+    } catch {
+      // ignore quota or serialization errors
+    }
+  }, [state.items]);
 
   const addToCart = (product) => {
     dispatch({ type: 'ADD_TO_CART', payload: product });

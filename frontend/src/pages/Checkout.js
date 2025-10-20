@@ -60,7 +60,7 @@ const Checkout = () => {
       // Clear cart and redirect
       clearCart();
       alert(`Đặt hàng thành công! Mã đơn hàng: ${response.data.orderNumber}. Chúng tôi sẽ liên hệ với bạn sớm nhất.`);
-      navigate('/');
+      navigate('/products');
     } catch (error) {
       console.error('Error creating order:', error);
       alert(`Lỗi khi đặt hàng: ${error.message}`);
@@ -74,7 +74,7 @@ const Checkout = () => {
       <div className="container" style={{ padding: '4rem 0', textAlign: 'center' }}>
         <h2>Giỏ hàng trống</h2>
         <p>Bạn cần có sản phẩm trong giỏ hàng để thanh toán</p>
-        <button className="btn" onClick={() => navigate('/')}>
+        <button className="btn" onClick={() => navigate('/products')}>
           Quay về trang chủ
         </button>
       </div>

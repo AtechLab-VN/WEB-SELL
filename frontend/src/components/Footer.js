@@ -77,7 +77,7 @@ const Footer = () => {
         </div>
         
         <div className="footer-bottom">
-          <p>&copy; 2024 {contactInfo.companyName}. Tất cả quyền được bảo lưu.</p>
+          <p>&copy; 2025 {contactInfo.companyName}. Tất cả quyền được bảo lưu.</p>
         </div>
       </div>
     </footer>

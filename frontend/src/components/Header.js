@@ -1,11 +1,13 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { contactAPI } from '../services/contactAPI';
 import { useState, useEffect } from 'react';
+import './Header.css';
 
 const Header = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { getTotalItems } = useCart();
   const [searchTerm, setSearchTerm] = useState('');
   const [socialMedia, setSocialMedia] = useState({
@@ -56,11 +58,6 @@ const Header = () => {
 
   return (
     <>
-      {/* Top Banner */}
-      <div className="top-banner">
-        ⚡ KHUYẾN MÃI ĐẶC BIỆT: Giảm tới 50% cho đơn hàng đầu tiên! 🎉
-      </div>
-
       {/* Main Header */}
       <header className="header">
         <div className="container">
@@ -72,28 +69,62 @@ const Header = () => {
             </Link>
 
             {/* Search Bar */}
-            <div className="search-bar">
-              <form onSubmit={handleSearch}>
-                <input 
-                  type="text" 
-                  placeholder="Tìm kiếm Arduino, cảm biến, module..." 
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-                <button type="submit">
-                  <i className="fas fa-search"></i>
-                </button>
+            <div className="header-search">
+              <form onSubmit={handleSearch} className="search-form">
+                <div className="search-input-group">
+                  <input 
+                    type="text" 
+                    placeholder="Tìm kiếm Arduino, cảm biến, module..." 
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="search-input"
+                  />
+                  <button type="submit" className="search-btn">
+                    <i className="fas fa-search"></i>
+                  </button>
+                </div>
               </form>
             </div>
 
-            {/* Header Actions */}
+                {/* Header Social */}
+                <div className="header-social">
+                  {socialMedia.facebook && (
+                    <a href={socialMedia.facebook} className="social-link facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                      <i className="fab fa-facebook"></i>
+                    </a>
+                  )}
+                  {socialMedia.zalo && (
+                    <a href={socialMedia.zalo} className="social-link zalo" target="_blank" rel="noopener noreferrer" aria-label="Zalo">
+                      <i className="fas fa-comment-dots"></i>
+                    </a>
+                  )}
+                  {socialMedia.tiktok && (
+                    <a href={socialMedia.tiktok} className="social-link tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                      <i className="fab fa-tiktok"></i>
+                    </a>
+                  )}
+                  {socialMedia.youtube && (
+                    <a href={socialMedia.youtube} className="social-link youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                      <i className="fab fa-youtube"></i>
+                    </a>
+                  )}
+                  {socialMedia.instagram && (
+                    <a href={socialMedia.instagram} className="social-link instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                      <i className="fab fa-instagram"></i>
+                    </a>
+                  )}
+                </div>
+
+                {/* Header Actions */}
             <div className="header-actions">
               <Link to="/cart" className="cart-icon">
-                <i className="fas fa-shopping-cart"></i>
+                <span className="cart-icon-wrap">
+                  <i className="fas fa-shopping-cart"></i>
+                  {getTotalItems() > 0 && (
+                    <span className="cart-badge">{getTotalItems()}</span>
+                  )}
+                </span>
                 <span className="cart-text">Giỏ hàng</span>
-                {getTotalItems() > 0 && (
-                  <span className="cart-badge">{getTotalItems()}</span>
-                )}
               </Link>
             </div>
           </div>
@@ -103,11 +134,31 @@ const Header = () => {
       {/* Navigation Menu */}
       <nav className="main-nav">
         <div className="container">
-              <ul className="nav-links">
-                <li><Link to="/" className="nav-link active">Trang chủ</Link></li>
-                <li><Link to="/products" className="nav-link">Sản phẩm</Link></li>
-                <li><a href="#about" className="nav-link" onClick={(e) => handleNavClick(e, 'about')}>Giới thiệu</a></li>
-                <li><a href="#contact" className="nav-link" onClick={(e) => handleNavClick(e, 'contact')}>Liên hệ</a></li>
+          <ul className="nav-links">
+                <li>
+                  <Link 
+                    to="/" 
+                    className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
+                  >
+                    Trang chủ
+                  </Link>
+                </li>
+                <li>
+                  <Link 
+                    to="/products" 
+                    className={`nav-link ${location.pathname === '/products' ? 'active' : ''}`}
+                  >
+                    Sản phẩm
+                  </Link>
+                </li>
+                <li>
+                  <Link 
+                    to="/contact" 
+                    className={`nav-link ${location.pathname === '/contact' ? 'active' : ''}`}
+                  >
+                    Liên hệ
+                  </Link>
+                </li>
               </ul>
         </div>
       </nav>

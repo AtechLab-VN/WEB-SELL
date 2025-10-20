@@ -17,12 +17,14 @@ const ProductDetail = () => {
     const fetchProduct = async () => {
       try {
         setLoading(true);
+        console.log('Fetching product with ID:', id);
         const response = await productAPI.getProduct(id);
-        setProduct(response.data);
+        console.log('Product response:', response);
+        setProduct(response.data || response);
         setError(null);
       } catch (err) {
-        setError(err.message);
         console.error('Error fetching product:', err);
+        setError(err.message || 'Không thể tải thông tin sản phẩm');
       } finally {
         setLoading(false);
       }
@@ -32,6 +34,13 @@ const ProductDetail = () => {
       fetchProduct();
     }
   }, [id]);
+
+  // Ensure quantity stays within valid bounds when product/stock changes
+  useEffect(() => {
+    if (!product) return;
+    const maxQty = product.stock && product.stock > 0 ? product.stock : 99;
+    setQuantity((q) => Math.min(Math.max(1, q), maxQty));
+  }, [product]);
 
   if (loading) {
     return (
@@ -54,7 +63,7 @@ const ProductDetail = () => {
         <p style={{ color: '#666', marginBottom: '2rem' }}>
           {error || 'Không tìm thấy sản phẩm với ID này'}
         </p>
-        <button className="btn" onClick={() => navigate('/')}>
+        <button className="btn" onClick={() => navigate('/products')}>
           <i className="fas fa-arrow-left"></i> Quay về trang chủ
         </button>
       </div>
@@ -75,13 +84,18 @@ const ProductDetail = () => {
     alert(`Đã thêm ${quantity} sản phẩm vào giỏ hàng!`);
   };
 
-  // Generate product images array (main image + additional images)
-  const productImages = [
-    product.image,
-    product.image.replace('w=400&h=300', 'w=800&h=600'),
-    product.image.replace('w=400&h=300', 'w=1200&h=900'),
-    // Add more image variations if needed
-  ];
+  // Generate product images array safely
+  const baseImage = product.image || '';
+  const safeReplace = (src, from, to) => (typeof src === 'string' && src.includes(from) ? src.replace(from, to) : src);
+  const placeholder = 'https://via.placeholder.com/800x600?text=No+Image';
+  const candidateImages = Array.isArray(product.images) && product.images.length > 0
+    ? product.images
+    : [
+        baseImage,
+        safeReplace(baseImage, 'w=400&h=300', 'w=800&h=600'),
+        safeReplace(baseImage, 'w=400&h=300', 'w=1200&h=900')
+      ];
+  const productImages = candidateImages.filter(Boolean).length > 0 ? candidateImages.filter(Boolean) : [placeholder];
 
   // Generate technical specifications based on product category
   const getTechnicalSpecs = () => {
@@ -172,7 +186,7 @@ const ProductDetail = () => {
         }}>
           <li>
             <button 
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/products')}
               style={{ 
                 background: 'none', 
                 border: 'none', 
@@ -187,7 +201,7 @@ const ProductDetail = () => {
           <li style={{ margin: '0 0.5rem' }}>›</li>
           <li>
             <button 
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/products')}
               style={{ 
                 background: 'none', 
                 border: 'none', 
@@ -300,6 +314,7 @@ const ProductDetail = () => {
             </label>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <button 
+                type="button"
                 className="quantity-btn"
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
                 disabled={quantity <= 1}
@@ -309,12 +324,19 @@ const ProductDetail = () => {
               <input 
                 type="number" 
                 value={quantity}
-                onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
+                onChange={(e) => {
+                  const parsed = parseInt(e.target.value, 10);
+                  const maxQty = product.stock && product.stock > 0 ? product.stock : 99;
+                  const next = isNaN(parsed) ? 1 : Math.min(Math.max(1, parsed), maxQty);
+                  setQuantity(next);
+                }}
                 className="quantity-input"
                 min="1"
-                max={product.stock}
+                max={product.stock || 99}
+                step="1"
               />
               <button 
+                type="button"
                 className="quantity-btn"
                 onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
                 disabled={quantity >= product.stock}
@@ -632,7 +654,7 @@ const ProductDetail = () => {
       <div style={{ marginTop: '3rem', textAlign: 'center' }}>
         <button 
           className="btn btn-secondary"
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/products')}
         >
           <i className="fas fa-arrow-left"></i> Quay về trang chủ
         </button>

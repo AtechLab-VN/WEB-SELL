@@ -51,6 +51,11 @@ export const contactAPI = {
   createInitialContact: () => {
     return api.post('/contact/init');
   },
+
+  // Submit contact form
+  submitContactForm: (formData) => {
+    return api.post('/contact/submit', formData);
+  },
 };
 
 export default contactAPI;

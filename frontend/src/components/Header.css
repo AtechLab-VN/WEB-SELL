@@ -1,0 +1,325 @@
+/* Header Content Override */
+.header-content {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0.5rem 0 !important;
+  gap: 1rem !important;
+  justify-content: space-between !important;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: #007bff;
+  font-size: 1.8rem;
+  font-weight: bold;
+  min-width: fit-content;
+}
+
+/* Header Search */
+.header-search {
+  flex: 1 1;
+  max-width: 500px;
+  margin: 0 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  height: 48px;
+}
+
+.header-search .search-form {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header-search .search-input-group {
+  display: flex;
+  max-width: 400px;
+  width: 100%;
+  position: relative;
+}
+
+.header-search .search-input {
+  width: 100%;
+  padding: 0.75rem 3rem 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 25px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+  line-height: 1.5;
+  height: 48px;
+  box-sizing: border-box;
+  display: block; /* sửa lại từ flex */
+  margin: 0 auto; /* căn giữa nếu cần */
+}
+
+.header-search .search-input:focus {
+  border-color: #007bff;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.header-search .search-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 1rem;
+}
+
+.header-search .search-btn:hover {
+  background: #0056b3;
+}
+
+/* Navigation */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Fix navigation positioning */
+/* Remove vertical gap between header-content and main-nav */
+.header {
+  margin-bottom: 0 !important;
+}
+
+.main-nav {
+  position: relative !important;
+  z-index: 999;
+  background: #f8f9fa !important;
+  border-top: 1px solid #e9ecef !important;
+  padding: 0 !important;
+  top: 0 !important;
+  margin-top: 0 !important;
+  box-shadow: none !important;
+}
+
+.main-nav .container {
+  padding: 0 !important;
+}
+
+.nav-links {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.nav-link {
+  display: block !important;
+  padding: 1rem 2rem !important;
+  color: #495057 !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease !important;
+  border-bottom: 3px solid transparent !important;
+  position: relative !important;
+  border-radius: 0 !important;
+}
+
+.nav-link:hover {
+  color: #007bff !important;
+  background: rgba(0, 123, 255, 0.05) !important;
+  border-bottom-color: #007bff !important;
+  transform: translateY(-1px) !important;
+}
+
+.nav-link.active {
+  color: #007bff !important;
+  background: rgba(0, 123, 255, 0.1) !important;
+  border-bottom-color: #007bff !important;
+  font-weight: 600 !important;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: #007bff;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 80%;
+}
+
+/* Header Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  min-width: fit-content;
+}
+
+/* Cart Icon */
+.cart-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  color: #0f172a;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cart-icon .cart-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  width: 40px;
+  height: 40px;
+}
+
+.cart-icon:hover {
+  background: #eef2f7;
+  transform: translateY(-1px);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  pointer-events: none; /* avoid blocking clicks on cart icon */
+  z-index: 1;
+}
+
+/* Header Social */
+.header-social {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-right: 0.75rem;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #495057;
+  background: #eef2f7;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.social-link:hover {
+  color: #fff;
+  background: #007bff;
+  transform: translateY(-1px);
+}
+
+/* Brand colors */
+.social-link.facebook { color: #1877f2; }
+.social-link.facebook:hover { background: #1877f2; color: #fff; }
+
+.social-link.youtube { color: #ff0000; }
+.social-link.youtube:hover { background: #ff0000; color: #fff; }
+
+.social-link.instagram {
+  color: #d6249f;
+}
+.social-link.instagram:hover {
+  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+  color: #fff;
+}
+
+.social-link.tiktok {
+  color: #000;
+}
+.social-link.tiktok:hover {
+  background: linear-gradient(45deg, #25f4ee, #fe2c55);
+  color: #fff;
+}
+
+.social-link.zalo { color: #0068ff; }
+.social-link.zalo:hover { background: #0068ff; color: #fff; }
+
+/* Header Responsive */
+@media (max-width: 768px) {
+  .header-content {
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+    padding: 0.75rem 0 !important;
+  }
+  
+  .header-search {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    order: 3;
+  }
+  
+  .header-actions {
+    margin-left: auto;
+  }
+  
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .nav-link {
+    padding: 0.75rem 1rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-search .search-input {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .header-search .search-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+}

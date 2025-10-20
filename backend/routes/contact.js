@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const { contactService } = require('../services/firebaseContact');
+const { emailService } = require('../services/emailService');
+const { zaloService } = require('../services/zaloService');
 const { body, validationResult } = require('express-validator');
 
 // GET /api/contact - Lấy thông tin liên hệ
@@ -74,6 +76,70 @@ router.post('/init', async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Lỗi server khi tạo thông tin liên hệ ban đầu'
+    });
+  }
+});
+
+// POST /api/contact/submit - Xử lý form liên hệ
+router.post('/submit', [
+  body('name').notEmpty().withMessage('Họ và tên là bắt buộc'),
+  body('email').isEmail().withMessage('Email không hợp lệ'),
+  body('phone').notEmpty().withMessage('Số điện thoại là bắt buộc'),
+  body('subject').notEmpty().withMessage('Chủ đề là bắt buộc'),
+  body('message').notEmpty().withMessage('Nội dung tin nhắn là bắt buộc')
+], async (req, res) => {
+  try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Dữ liệu không hợp lệ',
+        errors: errors.array()
+      });
+    }
+
+    const { name, email, phone, subject, message } = req.body;
+
+    // Lấy thông tin liên hệ từ database để lấy email admin
+    const contactInfo = await contactService.getContactInfo();
+    const adminEmail = contactInfo.email;
+
+    // Gửi email thông báo cho admin
+    try {
+      await emailService.sendContactNotification(req.body, adminEmail);
+      console.log('Email notification sent to admin');
+    } catch (emailError) {
+      console.error('Error sending email notification:', emailError);
+      // Không dừng quá trình nếu email lỗi
+    }
+
+    // Gửi thông báo Zalo
+    try {
+      await zaloService.sendNotification(req.body);
+      console.log('Zalo notification sent');
+    } catch (zaloError) {
+      console.error('Error sending Zalo notification:', zaloError);
+      // Không dừng quá trình nếu Zalo lỗi
+    }
+
+    // Gửi email tự động phản hồi cho khách hàng
+    try {
+      await emailService.sendAutoReply(email, name);
+      console.log('Auto-reply email sent to customer');
+    } catch (autoReplyError) {
+      console.error('Error sending auto-reply:', autoReplyError);
+      // Không dừng quá trình nếu auto-reply lỗi
+    }
+
+    res.json({
+      success: true,
+      message: 'Gửi liên hệ thành công! Chúng tôi sẽ phản hồi sớm nhất.'
+    });
+  } catch (error) {
+    console.error('Error processing contact form:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Lỗi server khi xử lý form liên hệ'
     });
   }
 });
