@@ -189,11 +189,6 @@ npm start
 
 Distributed under the MIT License. See `LICENSE` for more information.
 
-## 📞 Liên hệ
-
-- Email: your-email@example.com
-- Project Link: [https://github.com/your-username/ecommerce-website](https://github.com/your-username/ecommerce-website)
-
 ## 🙏 Acknowledgments
 
 - [React](https://reactjs.org/)
